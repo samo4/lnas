@@ -162,7 +162,7 @@ $$
 Put simply, multiplying can never raise the rank, only keep it or lower it. An invertible factor keeps it, because it can be undone. That is why row operations are safe, and why controllability and observability don't change when the state coordinates change. It also caps each block of $\mathcal{C}$: $\operatorname{rank}(\mathbf{A}^k\mathbf{B}) \le \operatorname{rank}\mathbf{B} \le m$.
 
 ```{=latex}
-\begin{example}[frametitle={Rank}]
+\begin{example}[frametitle={Example - rank of an observability matrix}]
 ```
 
 $$ \mathcal{O} = \begin{bmatrix} C \\ CA \end{bmatrix} = \begin{bmatrix} -1 & -1 \\ 3 & 7 \end{bmatrix}  $$
@@ -320,11 +320,11 @@ $$
 For an $n \times n$ matrix this is a polynomial of degree $n$, so by the fundamental theorem of algebra there are $n$ eigenvalues counting multiplicity.
 
 ```{=latex}
-\begin{example}[frametitle={Note - triangular matrices}]
+\begin{sidenote}[frametitle={Side note - triangular matrices}]
 ```
 If $\mathbf{A}$ is triangular (lower or upper), the determinant is the product of the diagonal entries, so the eigenvalues are the diagonal entries $a_{11}, a_{22}, \dots, a_{nn}$. This is why triangular (and diagonal) matrices are so convenient: there is no characteristic polynomial to solve.
 ```{=latex}
-\end{example}
+\end{sidenote}
 ```
 
 Geometrically, each eigenspace is a subspace through the origin, and on it $\mathbf{A}$ acts as plain scaling by $\lambda$. Take a matrix from Lay et al. [@lay2015linear] with eigenvalues $\lambda = 7$ and $\lambda = -4$. Solving $(\mathbf{A} - 7\mathbf{I})\vec{x} = \vec{0}$ gives $x_1 = x_2$, and $(\mathbf{A} + 4\mathbf{I})\vec{x} = \vec{0}$ gives $5x_1 + 6x_2 = 0$, so

@@ -62,7 +62,7 @@ An additive term is harmless when it is not a fixed part of the input–output m
 When there is no equation, only a box on the bench, superposition becomes an experiment instead.
 
 ```{=latex}
-\begin{example}[frametitle={Example - testing linearity on the bench}]
+\begin{bench}[frametitle={On the bench - testing linearity}]
 ```
 
 Take an unknown box, say an audio amplifier, with a function generator on its input and an oscilloscope on its output. Start each run from rest, so that only the input drives the output.
@@ -78,7 +78,7 @@ Take an unknown box, say an audio amplifier, with a function generator on its in
 An experiment can disprove linearity but never prove it: passing every test shows only that the box is linear over the amplitudes and frequencies you tried. Real systems are linear only in a limited range.
 
 ```{=latex}
-\end{example}
+\end{bench}
 ```
 
 ### Is it time invariant?

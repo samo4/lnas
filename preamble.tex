@@ -23,21 +23,120 @@
 \renewcommand{\arraystretch}{1.4}
 \usepackage[nobottomtitles*]{titlesec}
 \newcommand{\sectionbreak}{\clearpage}
+% Page breaks: no one or two lines left alone at the bottom or the top of a page.
+% The bottom of a page may stay empty instead.
+\makeatletter
+% the first two and the last two lines of a paragraph stay together with the next ones
+\clubpenalties=3 10000 10000 0
+\widowpenalties=3 10000 10000 0
+\displaywidowpenalties=3 10000 10000 0
+\clubpenalty=10000 \@clubpenalty=10000 % LaTeX goes back to \@clubpenalty after every heading
 \widowpenalty=10000
-\clubpenalty=10000
 \displaywidowpenalty=10000
+% a list stays with the sentence before it, and its items with each other; a long item can still break
+\@beginparpenalty=10000
+\@itempenalty=10000
+% a centred figure may start the next page
+\AtBeginEnvironment{center}{\@beginparpenalty=-51 }
+\AtBeginDocument{%
+  % a displayed equation stays with the text before it, also after a blank line in the source
+  \let\aspre@display\[%
+  \protected\def\[{\ifvmode\nobreak\fi\aspre@display}%
+  % pandoc loads longtable only when the file has a table
+  \@ifpackageloaded{longtable}{%
+  % no page break between the rows of a table (so a table must fit on one page)
+  \def\LT@tabularcr{\relax\iffalse{\fi\ifnum0=`}\fi
+    \def\crcr{\LT@crcr\noalign{\nobreak}}\let\cr\crcr
+    \@ifstar{\LT@t@bularcr}{\LT@t@bularcr}}%
+  % a table stays with the heading or the sentence before it
+  \patchcmd{\LT@start}{\penalty\z@}{\nobreak\aspre@tablespace}{}%
+    {\PackageWarning{as-preamble}{longtable patch 1 failed (longtable changed?)}}%
+  \patchcmd{\LT@start}{\vfil\break}{\ifinner\else\vfil\break\fi}{}%
+    {\PackageWarning{as-preamble}{longtable patch 2 failed (longtable changed?)}}%
+  }{}%
+}
+% Before a table starts, try whether all of it (box 0) fits on the page. If not, TeX breaks the page
+% at the last good place, which is before the heading. Not needed inside a box, which is split later.
+\newcommand{\aspre@tablespace}{\ifinner\else
+  \dimen@=\dimexpr\LTpre+\ht\z@+\dp\z@+\ht\LT@head+\dp\LT@head
+    +\ht\LT@lastfoot+\dp\LT@lastfoot\relax
+  \vskip\dimen@ \penalty9999 \vskip-\dimen@ \nobreak
+  \fi}
+\makeatother
+% Boxes "Example": moss green with a full frame.
+\definecolor{moss}{RGB}{92,128,40}
 \newmdenv[
-  linecolor=gray!55, linewidth=0.7pt,
-  backgroundcolor=gray!6,
+  linecolor=moss!75, linewidth=0.7pt,
+  backgroundcolor=moss!5,
   innertopmargin=0.6em, innerbottommargin=0.6em,
   innerleftmargin=1em, innerrightmargin=1em,
   skipabove=0.8em, skipbelow=0.8em,
-  needspace=4\baselineskip,
-  frametitlefont=\bfseries\small,
-  frametitlerule=true, frametitlerulewidth=0.3pt,
-  frametitlebackgroundcolor=gray!15,
+  needspace=7\baselineskip,
+  frametitlefont=\bfseries\small\color{moss!65!black},
+  frametitlerule=true, frametitlerulewidth=0.3pt, frametitlerulecolor=moss!75,
+  frametitlebackgroundcolor=moss!16,
   frametitleaboveskip=0.3em, frametitlebelowskip=0.3em
 ]{example}
+% Boxes "On the bench" (real measurements): teal, with a thick bar on the left
+% in place of the frame, so they differ from the examples also in black-and-white print.
+\newmdenv[
+  linecolor=teal!70!black, linewidth=3pt,
+  topline=false, rightline=false, bottomline=false,
+  backgroundcolor=teal!5,
+  innertopmargin=0.6em, innerbottommargin=0.6em,
+  innerleftmargin=1em, innerrightmargin=1em,
+  skipabove=0.8em, skipbelow=0.8em,
+  needspace=7\baselineskip,
+  frametitlefont=\bfseries\small\color{teal!50!black},
+  frametitlerule=true, frametitlerulewidth=0.3pt, frametitlerulecolor=teal!70!black,
+  frametitlebackgroundcolor=teal!15,
+  frametitleaboveskip=0.3em, frametitlebelowskip=0.3em
+]{bench}
+% Boxes "Side note" (can be skipped): violet, lighter than an example: a thin bar on the left,
+% a very light fill and no title band.
+\newmdenv[
+  linecolor=violet!60, linewidth=1pt,
+  topline=false, rightline=false, bottomline=false,
+  backgroundcolor=violet!4,
+  innertopmargin=0.55em, innerbottommargin=0.4em,
+  innerleftmargin=1em, innerrightmargin=1em,
+  skipabove=0.8em, skipbelow=0.8em,
+  needspace=7\baselineskip,
+  frametitlefont=\bfseries\itshape\small\color{violet!80!black},
+  frametitlerule=true, frametitlerulewidth=0pt, frametitlerulecolor=violet!4,
+  frametitlebackgroundcolor=violet!4,
+  frametitleaboveskip=0.3em, frametitlebelowskip=0.1em
+]{sidenote}
+% Boxes "Prerequisites" (what the chapter needs from earlier ones): ochre, closed by a line above
+% and below, open at the sides.
+\newmdenv[
+  linecolor=orange!60!black, linewidth=1.2pt,
+  leftline=false, rightline=false,
+  backgroundcolor=orange!5,
+  innertopmargin=0.6em, innerbottommargin=0.6em,
+  innerleftmargin=1em, innerrightmargin=1em,
+  skipabove=0.8em, skipbelow=0.8em,
+  needspace=7\baselineskip,
+  frametitlefont=\bfseries\small\color{orange!45!black},
+  frametitlerule=true, frametitlerulewidth=0.3pt, frametitlerulecolor=orange!60!black,
+  frametitlebackgroundcolor=orange!15,
+  frametitleaboveskip=0.3em, frametitlebelowskip=0.3em
+]{prerequisites}
+% Boxes "Key idea" (the few results to remember after the exam): a crimson title band with white
+% letters and a full, thicker frame. Never split over two pages.
+\definecolor{crimson}{RGB}{138,21,48} % darker and cooler than the red of g
+\newmdenv[
+  linecolor=crimson, linewidth=1.2pt,
+  backgroundcolor=crimson!4,
+  innertopmargin=0.7em, innerbottommargin=0.7em,
+  innerleftmargin=1em, innerrightmargin=1em,
+  skipabove=1em, skipbelow=1em,
+  nobreak=true,
+  frametitlefont=\bfseries\color{white},
+  frametitlerule=false,
+  frametitlebackgroundcolor=crimson,
+  frametitleaboveskip=0.4em, frametitlebelowskip=0.4em
+]{keyidea}
 \usepackage{xcolor}
 \usepackage{pifont}
 \makeatletter
@@ -50,4 +149,29 @@
 \patchcmd{\mdf@@frametitlerule}{\vskip\mdf@splittopskip@length}%
   {\penalty10000\vskip\mdf@splittopskip@length}{}%
   {\PackageWarning{as-preamble}{mdframed frametitle patch 2 failed (mdframed changed?)}}
+% A box that is split over two pages keeps at least about four lines on the second one, and four
+% lines below its title on the first one; otherwise the whole box moves to the next page.
+\newcommand{\aspre@keeptail}[1]{%
+  \dimen@ii=\dimexpr\ht\mdf@splitbox@one+\dp\mdf@splitbox@one-4.5\baselineskip\relax
+  \ifdim#1>\dimen@ii #1=\dimen@ii\fi}
+% try the split on a copy; nothing fits in 1pt, so mdframed then starts the box on a new page
+\newcommand{\aspre@keephead}{%
+  \ifdim\dimen@<6\baselineskip \dimen@=\p@
+  \else
+    \begingroup
+      \vbadness\@M \vfuzz\maxdimen \splitmaxdepth\z@
+      \setbox\z@\copy\mdf@splitbox@one
+      \setbox\tw@\vsplit\z@ to \dimen@
+      \setbox\tw@\vbox{\unvbox\tw@}%
+      \xdef\aspre@headheight{\the\ht\tw@}%
+    \endgroup
+    \ifdim\aspre@headheight<6\baselineskip \dimen@=\p@\fi
+  \fi}
+\patchcmd{\mdf@put@frame@i}{\setbox\mdf@splitbox@save=}%
+  {\aspre@keeptail{\dimen@}\aspre@keephead
+   \setbox\mdf@splitbox@save=}{}%
+  {\PackageWarning{as-preamble}{mdframed split patch 1 failed (mdframed changed?)}}
+\patchcmd{\mdf@put@frame@ii}{\setbox\mdf@splitbox@save=}%
+  {\aspre@keeptail{\mdf@freevspace@length}\setbox\mdf@splitbox@save=}{}%
+  {\PackageWarning{as-preamble}{mdframed split patch 2 failed (mdframed changed?)}}
 \makeatother

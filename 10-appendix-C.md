@@ -465,7 +465,7 @@ x_2[k] = 0.463\cdot 1.27^k + 74.537\cdot 0.73^k
 $$
 
 ```{=latex}
-\begin{example}[frametitle={Remark - why split $X_i(z)/z$, not $X_i(z)$?}]
+\begin{sidenote}[frametitle={Side note - why split $X_i(z)/z$, not $X_i(z)$?}]
 ```
 
 Your table also carries $\frac{1}{z-a} \leftrightarrow a^{k-1}u[k-1]$, so $X_i(z)$ *could* be split into such terms directly. We still split $X_i(z)/z$ for two reasons: (1) our $X_1(z) = \frac{z(100z - 127.3375)}{(z-1.27)(z-0.73)}$ is not strictly proper (numerator degree = denominator degree = 2), so a direct split would need polynomial division first; (2) the standard pair $\mathcal{Z}\{a^k\} = \frac{z}{z-a}$ has no one-sample delay, so splitting $X(z)/z$ and multiplying back by $z$ turns every term into exactly that unshifted form:
@@ -481,7 +481,7 @@ $$
 It is the $z$-domain analogue of partial-fractioning a Laplace transform into $\frac{A}{s-a}$ terms (where $\mathcal{L}^{-1}\{\frac{1}{s-a}\} = e^{at}$), except that in the $z$-domain the natural building block has a $z$ on top.
 
 ```{=latex}
-\end{example}
+\end{sidenote}
 ```
 
 Since $|\lambda_1| = 1.27 > 1$ the system is unstable — the growing mode $1.27^k$ dominates, so one side must be wiped out. Unit $a$ is the first to go: set $x_1[k] = 0$ and solve for $k$ with the natural log:

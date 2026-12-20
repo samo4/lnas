@@ -1,0 +1,17 @@
+{
+  "languages": {
+    "Markdown": {
+      "format_on_save": "on",
+      "formatter": {
+        "external": {
+          "command": "C:\\Program Files\\Git\\usr\\bin\\sh.exe",
+          "arguments": [
+            "-l",
+            "-c",
+            "file=$(basename '{buffer_path}'); cd \"$(git rev-parse --show-toplevel)\" || exit 1; if [ \"$file\" = \"AS.md\" ]; then just as >/dev/null || exit 1; else just ch \"$file\" >/dev/null || exit 1; fi; cat"
+          ]
+        }
+      }
+    }
+  }
+}

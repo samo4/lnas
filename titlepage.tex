@@ -1,0 +1,44 @@
+% Title page of the whole book: loaded only by `just as`, after preamble.tex. Single chapters keep
+% pandoc's plain title. Title, subtitle and author come from the YAML of AS.md; the date is the
+% build date, so a printed copy shows which draft it is. Same layout as lns, in its own colour.
+\colorlet{titleaccent}{crimson}
+\makeatletter
+% pandoc would append the subtitle to the title; defined first, this keeps it apart
+\newcommand{\subtitle}[1]{\gdef\@subtitle{#1}}
+\def\@subtitle{}
+\renewcommand{\maketitle}{%
+  \begin{titlepage}\raggedright
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[titleaccent!8] (current page.north west) rectangle ([yshift=-11cm]current page.north east);
+    \fill[titleaccent] ([yshift=-11cm]current page.north west) rectangle ([yshift=-11.15cm]current page.north east);
+  \end{tikzpicture}%
+  \vspace*{0.8cm}
+  {\large\color{titleaccent} A student's notes on the course \emph{Analiza sistemov}\par}
+  \vspace{0.5cm}
+  {\fontsize{40}{46}\selectfont\bfseries \@title\par}
+  \vspace{0.6cm}
+  {\Large\color{black!75} \@subtitle\par}
+  \vspace{3.6cm}
+  % phase portrait of a damped oscillator: four trajectories spiralling into a stable focus
+  \begin{center}
+  \begin{tikzpicture}
+    \begin{axis}[width=7cm, height=7cm, axis equal image, axis lines=none,
+        xmin=-1.15, xmax=1.15, ymin=-1.15, ymax=1.15, samples=300, domain=0:24]
+      \addplot[black!20] coordinates {(-1.1,0) (1.1,0)};
+      \addplot[black!20] coordinates {(0,-1.1) (0,1.1)};
+      \addplot[black!30, variable=t] ({exp(-0.17*t)*cos(deg(t) + 90)}, {exp(-0.17*t)*sin(deg(t) + 90)});
+      \addplot[black!30, variable=t] ({exp(-0.17*t)*cos(deg(t) + 180)}, {exp(-0.17*t)*sin(deg(t) + 180)});
+      \addplot[black!30, variable=t] ({exp(-0.17*t)*cos(deg(t) + 270)}, {exp(-0.17*t)*sin(deg(t) + 270)});
+      \addplot[blue, thick, variable=t] ({exp(-0.17*t)*cos(deg(t))}, {exp(-0.17*t)*sin(deg(t))});
+      \addplot[blue, only marks, mark=*, mark size=1.8pt] coordinates {(1,0)};
+    \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \vfill
+  {\large \@author\par}
+  \vspace{0.3cm}
+  {\color{black!60} Draft of \today. Written with the help of LLMs. Expect errors; corrections welcome.\par}
+  {\color{black!60} \url{https://github.com/samo4/lnas}\par}
+  \end{titlepage}%
+  \setcounter{page}{1}}
+\makeatother

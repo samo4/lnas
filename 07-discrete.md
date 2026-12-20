@@ -373,7 +373,7 @@ $\mathbf{A}^k$ is the **discrete state-transition matrix**, mapping the initial 
 One place where the discrete case is *not* a copy of the continuous one: **$\mathbf{A}^k$ need not be invertible.**
 
 ```{=latex}
-\begin{example}[frametitle={Note - how to solve the response to an initial state}]
+\begin{keyidea}[frametitle={Key idea - the initial state only picks how much of each mode}]
 ```
 
 All the work is in computing $\mathbf{A}^k$; the three methods are below (diagonalization is usually quickest). Once you have it, the response to a given initial state $\vec{x}[0]$ is a single matrix-vector product:
@@ -392,7 +392,7 @@ $$
 The coefficients $c_i$ are the coordinates of $\vec{x}[0]$ in the eigenbasis, so the initial state only decides *how much* of each mode appears; the modes themselves are properties of $\mathbf{A}$ alone.
 
 ```{=latex}
-\end{example}
+\end{keyidea}
 ```
 
 ### Nonhomogeneous state equations

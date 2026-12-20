@@ -1,5 +1,6 @@
 ---
-title: "Lecture notes on analysis of linear systems"
+title: "Systems are matrices"
+subtitle: "Modelling, state space, stability, controllability and observability, transfer functions, discrete systems"
 author: "Samo F."
 ---
 
