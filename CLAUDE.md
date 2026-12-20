@@ -15,4 +15,5 @@ Lecture notes *Systems are matrices*, for the course *Analiza sistemov* (analysi
   - Do not rewrite the user's own sentences for style unless asked; propose instead.
 - The sister course on signals, lns, is the home of Fourier analysis, correlation, random signals and sampling. Do not teach them here beyond what a sentence needs (`RATIONALE.md`, *Relation to lns*).
 - After changing a chapter, rebuild it and check that it compiles.
+- The build caches in `build/` (`justfile`, `preamble.tex`): latexmk's auxiliary files and every TikZ figure as a PDF, redrawn when its code changes. After changing a style in `preamble.tex` that figures use, run `just clean` before building. The first build after a clean takes several minutes; later ones seconds.
 - On Windows, shell heredocs mangle backslashes. For scripted edits of LaTeX-heavy text, write the script to a file first, or use the Edit tool.

@@ -10,6 +10,24 @@
 \usetikzlibrary{decorations.pathmorphing}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.17}
+% Figure cache. Drawing the figures is most of the build time, so each picture in a file tikz/NAME.tex
+% is drawn once into build/figs/NAME-0.pdf and then reused, until its code changes (md5 check).
+% Only pictures in tikz/ are cached; box frames and the title page are drawn as usual. The build
+% (justfile) runs from the repository root, with the generated .tex file in build/ and -shell-escape.
+% A change to a style used by a figure (in this file) does not change the figure's code: run
+% `just clean` then.
+\usetikzlibrary{external}
+\tikzexternalize[prefix=build/figs/, system call={xelatex \tikzexternalcheckshellescape
+  -halt-on-error -interaction=batchmode -jobname "\image"
+  "\string\def\string\tikzexternalrealjob{\tikzexternalrealjob}\string\input{build/\tikzexternalrealjob}"}]
+\tikzexternaldisable
+\makeatletter
+\edef\aspre@figdir{\detokenize{tikz}}
+\AddToHook{file/before}{\edef\aspre@path{\detokenize\expandafter{\CurrentFilePath}}%
+  \ifx\aspre@path\aspre@figdir
+  \filename@parse{\CurrentFile}\tikzexternalenable\tikzsetfigurename{\filename@base-}\fi}
+\AddToHook{file/after}{\tikzexternaldisable}
+\makeatother
 \pgfplotsset{
   spane/.style={
     width=0.30\linewidth, height=0.30\linewidth,
